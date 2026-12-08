@@ -1,0 +1,74 @@
+{
+  "config": {
+    "command": "agent",
+    "seed": 42,
+    "out": "/mnt/data/gnn-smoke/temporal",
+    "epochs": 3,
+    "hidden": 32,
+    "lr": 0.01,
+    "device": "auto",
+    "data": "data",
+    "model": "temporal",
+    "depth": 2,
+    "dropout": 0.2,
+    "train_size": 48,
+    "eval_size": 16,
+    "repeats": 4,
+    "batch": 32,
+    "impact_weight": 5.0,
+    "ablation": "full"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu"
+  },
+  "metrics": {
+    "test": {
+      "auc": 0.5897435897435898,
+      "ap": 0.2611111111111111,
+      "brier": 0.23871587216854095,
+      "error_rate": 0.1875,
+      "benefit_mae": 0.031730398535728455,
+      "benefit_mean": 0.0,
+      "verify_rate": 0.0,
+      "policy_net_gain": 0.0,
+      "verify_all_net_gain": -0.08982163667678833,
+      "verify_none_net_gain": 0.0,
+      "oracle_hindsight_net_gain": 0.0,
+      "error_only_net_gain": 0.0
+    },
+    "ood": {
+      "auc": 0.5833333333333334,
+      "ap": 0.6082362082362082,
+      "brier": 0.24451154470443726,
+      "error_rate": 0.375,
+      "benefit_mae": 0.06774107366800308,
+      "benefit_mean": 0.015625,
+      "verify_rate": 0.0,
+      "policy_net_gain": 0.0,
+      "verify_all_net_gain": -0.06743912398815155,
+      "verify_none_net_gain": 0.0,
+      "oracle_hindsight_net_gain": 0.00944288820028305,
+      "error_only_net_gain": 0.0
+    },
+    "best_epoch": 1,
+    "parameters": 11202
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.879990021387736,
+      "val_loss": 0.6855664849281311
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.806243379910787,
+      "val_loss": 0.7277849316596985
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.777111828327179,
+      "val_loss": 0.6907763481140137
+    }
+  ]
+}
